@@ -1,0 +1,153 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: var(--transition);
+  padding: 1rem 0;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav-links li a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.nav-links li a:hover {
+  color: var(--primary);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.utility-icons {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.quote-btn {
+  white-space: nowrap;
+}
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--primary, #002366);
+}
+
+/* Hide the ugly top banner that Google Translate adds */
+body {
+  top: 0 !important;
+}
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+}
+
+/* Ensure the google generated dropdown is strictly hidden */
+#google_translate_element {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.lang-dropdown {
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.1);
+  color: var(--text-dark, #333);
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  padding: 2px 5px;
+  cursor: pointer;
+  outline: none;
+  margin-left: 5px;
+}
+
+.lang-dropdown option {
+  background: #fff;
+  color: #333;
+}
+
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  color: var(--primary);
+  cursor: pointer;
+  z-index: 1002;
+  position: relative;
+}
+
+@media (max-width: 1200px) {
+  .hamburger {
+    display: block;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .nav-links {
+    position: fixed;
+    right: -100%;
+    top: 0;
+    flex-direction: column;
+    background-color: var(--bg-light, #ffffff);
+    width: 280px;
+    height: 100vh;
+    padding-top: 100px;
+    align-items: center;
+    transition: right 0.4s ease-in-out;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 1001;
+  }
+
+  .nav-links.nav-active {
+    right: 0;
+  }
+
+  .nav-links li {
+    margin-bottom: 25px;
+  }
+}
